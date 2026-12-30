@@ -49,7 +49,10 @@ def main():
         action="append",
         help="Text to generate (can be passed multiple times for multiple generations)",
     )
-    parser.add_argument("--play", action="store_true", help="Skip realtime playback")
+    parser.add_argument("--max_ms", type=int, default=90_000, help="Maximum audio duration per text in milliseconds")
+    parser.add_argument("--temperature", type=float, default=0.9, help="Sampling temperature")
+    parser.add_argument("--topk", type=int, default=50, help="Number of candidates for top-k sampling")
+    parser.add_argument("--play", action="store_true", help="Play the audio after saving it")
     parser.add_argument("--output", type=Path, default=Path("output.wav"))
     args = parser.parse_args()
 
@@ -94,3 +97,7 @@ def main():
     sf.write(args.output, out_wav, samplerate=24_000, subtype="PCM_16")
     if args.play:
         sd.play(out_wav, samplerate=24_000, blocking=True)
+
+
+if __name__ == "__main__":
+    main()
